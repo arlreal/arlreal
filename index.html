@@ -35,6 +35,37 @@
     scroll-behavior: smooth;
   }
 
+  /* ===== CUSTOM SCROLLBAR (GELAP & MENYATU) ===== */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #030712;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #122a4d;
+    border-radius: 999px;
+    border: 2px solid #030712;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2997FF;
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+    height: 0;
+    width: 0;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: #030712;
+  }
+
   body {
     background:
       radial-gradient(circle at 50% 0%, rgba(10, 132, 255, 0.22) 0%, transparent 55%),
