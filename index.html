@@ -9,12 +9,16 @@
 <link rel="icon" type="image/jpeg" href="arlreal.jpg">
 <link rel="apple-touch-icon" href="arlreal.jpg">
 
+<!-- FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
 <style>
   :root {
     --bg: #030712;
-    --navy: rgba(9, 25, 53, 0.85);
-    --card: rgba(15, 27, 48, 0.55);
+    --navy: rgba(9, 25, 53, 0.9);
+    --card: rgba(15, 27, 48, 0.72);
     --border: rgba(100, 160, 255, 0.22);
     --text: #f5f5f7;
     --muted: #8b9bb4;
@@ -32,7 +36,7 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
 
   /* ===== CUSTOM SCROLLBAR GLOBAL ===== */
@@ -63,8 +67,8 @@
 
   body {
     background:
-      radial-gradient(circle at 50% 0%, rgba(10, 132, 255, 0.22) 0%, transparent 55%),
-      radial-gradient(circle at 85% 85%, rgba(41, 151, 255, 0.12) 0%, transparent 50%),
+      radial-gradient(circle at 50% 0%, rgba(10, 132, 255, 0.18) 0%, transparent 55%),
+      radial-gradient(circle at 85% 85%, rgba(41, 151, 255, 0.10) 0%, transparent 50%),
       var(--bg);
     color: var(--text);
     min-height: 100vh;
@@ -77,14 +81,12 @@
     position: fixed;
     top: 20px;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
     background: var(--navy);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(100, 160, 255, 0.25);
-    box-shadow:
-      0 8px 30px rgba(0, 0, 0, 0.6),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
     border-radius: 999px;
     padding: 8px 24px 8px 12px;
     display: flex;
@@ -104,10 +106,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 16px rgba(10, 132, 255, 0.5), inset 0 1px 0 rgba(255,255,255,0.4);
+    box-shadow: 0 0 12px rgba(10, 132, 255, 0.45);
     flex-shrink: 0;
     border: 1px solid rgba(255, 255, 255, 0.25);
-    transition: transform 0.25s ease;
+    transition: transform 0.2s ease;
     background: rgba(255,255,255,0.05);
   }
   .nav-logo:hover {
@@ -129,7 +131,7 @@
   nav a:not(.nav-logo) {
     color: var(--muted);
     text-decoration: none;
-    transition: all 0.25s ease;
+    transition: color 0.2s ease;
     position: relative;
   }
   nav a:not(.nav-logo):hover {
@@ -137,9 +139,7 @@
   }
   nav a.active:not(.nav-logo) {
     color: #ffffff;
-    text-shadow:
-      0 0 10px rgba(100, 180, 255, 0.9),
-      0 0 25px rgba(41, 151, 255, 0.7);
+    text-shadow: 0 0 10px rgba(100, 180, 255, 0.8);
   }
 
   .signature {
@@ -152,6 +152,7 @@
     user-select: none;
     line-height: 1;
     transform: rotate(-4deg);
+    display: inline-block;
   }
 
   /* ================= SECTION UMUM ================= */
@@ -163,6 +164,12 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 900px;
+  }
+
+  #home {
+    content-visibility: visible;
   }
 
   .section-title {
@@ -194,59 +201,7 @@
     color: #a1a1aa;
     font-size: 1.15rem;
     max-width: 620px;
-    margin: 22px auto 34px;
-  }
-
-  .cta-group {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .btn {
-    padding: 14px 30px;
-    border-radius: 999px;
-    font-weight: 600;
-    text-decoration: none;
-    font-size: 15px;
-    transition: all 0.25s ease;
-    cursor: pointer;
-    display: inline-block;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-  }
-
-  .btn-primary {
-    background: linear-gradient(135deg, rgba(41, 151, 255, 0.9), rgba(10, 132, 255, 0.95));
-    color: #fff;
-    border: 1px solid rgba(100, 210, 255, 0.45);
-    box-shadow:
-      0 4px 22px rgba(10, 132, 255, 0.35),
-      inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  }
-  .btn-primary:hover {
-    transform: translateY(-2px) scale(1.02);
-    background: linear-gradient(135deg, rgba(41, 151, 255, 1), rgba(10, 132, 255, 1));
-    box-shadow:
-      0 8px 30px rgba(10, 132, 255, 0.55),
-      inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    border-color: rgba(100, 210, 255, 0.7);
-  }
-
-  .btn-secondary {
-    background: rgba(10, 132, 255, 0.12);
-    color: #e5e5ea;
-    border: 1px solid rgba(100, 160, 255, 0.3);
-    box-shadow:
-      0 4px 20px rgba(0, 0, 0, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  }
-  .btn-secondary:hover {
-    background: rgba(10, 132, 255, 0.22);
-    border-color: rgba(41, 151, 255, 0.6);
-    color: #fff;
-    box-shadow: 0 8px 25px rgba(10, 132, 255, 0.25);
+    margin: 22px auto 0;
   }
 
   .hero-signature {
@@ -281,9 +236,7 @@
     border: 1px solid var(--border);
     border-radius: 26px;
     padding: 32px;
-    backdrop-filter: blur(20px);
     text-align: center;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 
   .avatar {
@@ -298,7 +251,7 @@
     font-size: 2rem;
     font-weight: 700;
     color: #fff;
-    box-shadow: 0 0 30px var(--glow-blue);
+    box-shadow: 0 0 22px var(--glow-blue);
     object-fit: cover;
     border: 2px solid rgba(100, 210, 255, 0.4);
   }
@@ -335,13 +288,11 @@
     border: 1px solid var(--border);
     border-radius: 24px;
     padding: 26px;
-    backdrop-filter: blur(20px);
-    transition: all 0.3s ease;
+    transition: border-color 0.25s ease, transform 0.25s ease;
   }
   .card:hover {
     border-color: rgba(41, 151, 255, 0.5);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 40px rgba(10, 132, 255, 0.15);
+    transform: translate3d(0, -3px, 0);
   }
   .card h4 {
     font-size: 1.1rem;
@@ -368,7 +319,7 @@
     border-radius: 999px;
   }
 
-  /* ================= PORTFOLIO (CENTER PEEK CAROUSEL) ================= */
+  /* ================= PORTFOLIO ================= */
   .portfolio-header {
     display: flex;
     align-items: center;
@@ -376,90 +327,93 @@
     gap: 16px;
     margin-bottom: 20px;
   }
+
   .portfolio-header .section-title {
     margin-bottom: 0;
+    background: none;
+    -webkit-background-clip: border-box;
+    -webkit-text-fill-color: #ffffff;
+    color: #ffffff;
   }
 
-  .carousel-controls {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
+  .portfolio-wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  .portfolio-stage {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 24px 0 30px;
+  }
+
+  .portfolio-mask {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
   }
 
   .carousel-btn {
-    width: 42px;
-    height: 42px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    background: rgba(10, 132, 255, 0.12);
-    border: 1px solid rgba(100, 160, 255, 0.35);
+    background: rgba(10, 132, 255, 0.18);
+    border: 1px solid rgba(100, 160, 255, 0.45);
     color: var(--cyan);
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 700;
     line-height: 1;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.25s ease;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
     user-select: none;
     padding-bottom: 2px;
+    z-index: 10;
   }
+
   .carousel-btn:hover {
-    background: rgba(41, 151, 255, 0.28);
-    border-color: rgba(100, 210, 255, 0.7);
+    background: rgba(41, 151, 255, 0.34);
+    border-color: rgba(100, 210, 255, 0.75);
     color: #fff;
-    box-shadow: 0 6px 20px rgba(10, 132, 255, 0.4);
-    transform: scale(1.06);
+    transform: translateY(-50%) scale(1.06);
   }
+
   .carousel-btn:active {
-    transform: scale(0.95);
+    transform: translateY(-50%) scale(0.95);
   }
+
   .carousel-btn:disabled {
-    opacity: 0.35;
+    opacity: 0.55;
     cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
+    transform: translateY(-50%);
   }
 
-  .carousel-counter {
-    font-size: 13px;
-    color: var(--muted);
-    letter-spacing: 0.5px;
-    min-width: 54px;
-    text-align: center;
-    user-select: none;
+  #prevBtn {
+    left: 8px;
   }
-  .carousel-counter strong {
-    color: var(--cyan);
-    font-weight: 600;
+  #nextBtn {
+    right: 8px;
   }
 
-  /* Stage */
-  .portfolio-stage {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    padding: 24px 0 30px;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
-  }
-
-  /* Track */
   .portfolio-track {
     display: flex;
     align-items: center;
     gap: 28px;
     will-change: transform;
-    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     padding: 0;
   }
 
-  /* Card dasar (non-aktif): redup & agak kecil */
   .project-card {
-    --card-w: min(760px, calc(100vw - 96px));
+    --card-w: min(740px, calc(100vw - 140px));
     flex: 0 0 var(--card-w);
     width: var(--card-w);
     max-width: 100%;
@@ -468,68 +422,51 @@
     border: 1px solid var(--border);
     border-radius: 26px;
     padding: 26px;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: center;
     position: relative;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    box-shadow: none;
     transition:
-      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.45s ease,
-      filter 0.45s ease,
-      border-color 0.3s ease;
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.35s ease,
+      border-color 0.25s ease;
     transform: scale(0.86);
     opacity: 0.45;
-    filter: blur(1.5px) brightness(0.8);
     pointer-events: none;
   }
 
   .project-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(100, 210, 255, 0.7), transparent);
+    display: none;
   }
 
-  /* Card aktif: KUNCI — tidak boleh ada opacity/filter blur */
   .project-card.active,
   .project-card.is-active {
     transform: scale(1) !important;
     opacity: 1 !important;
-    filter: none !important;
     pointer-events: auto !important;
-    border-color: rgba(41, 151, 255, 0.55);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.08),
-      0 20px 60px rgba(10, 132, 255, 0.25);
+    border-color: rgba(100, 160, 255, 0.32);
+    box-shadow: none;
     z-index: 5;
   }
 
-  /* Card samping (preview) */
   .project-card.prev,
   .project-card.next {
     transform: scale(0.86);
-    opacity: 0.55;
-    filter: blur(1.2px) brightness(0.85);
+    opacity: 0.5;
     z-index: 2;
     pointer-events: auto;
     cursor: pointer;
   }
 
-  /* Card jauh */
   .project-card.far {
     transform: scale(0.75);
-    opacity: 0.2;
-    filter: blur(3px) brightness(0.6);
+    opacity: 0.18;
     z-index: 1;
     pointer-events: none;
   }
 
-  /* Layout dalam card */
   .project-card-inner {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -543,8 +480,8 @@
     height: 100%;
     min-height: 0;
     border-radius: 18px;
-    background: linear-gradient(135deg, rgba(10, 132, 255, 0.35), rgba(100, 210, 255, 0.12));
-    border: 1px solid rgba(100, 160, 255, 0.25);
+    background: linear-gradient(135deg, rgba(10, 132, 255, 0.2), rgba(100, 210, 255, 0.08));
+    border: 1px solid rgba(100, 160, 255, 0.22);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -561,11 +498,6 @@
     object-fit: cover;
     object-position: center;
     display: block;
-    transition: transform 0.5s ease;
-  }
-
-  .project-card:hover .project-thumb img {
-    transform: scale(1.05);
   }
 
   .project-info {
@@ -603,12 +535,19 @@
     overflow: hidden;
   }
 
-  /* Dots indicator */
+  .portfolio-footer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 6px;
+    min-height: 52px;
+  }
+
   .carousel-dots {
     display: flex;
     justify-content: center;
     gap: 10px;
-    margin-top: 6px;
   }
 
   .dot {
@@ -618,7 +557,7 @@
     background: rgba(100, 160, 255, 0.25);
     border: none;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: width 0.25s ease, background 0.25s ease;
     padding: 0;
   }
   .dot:hover {
@@ -627,7 +566,22 @@
   .dot.active {
     width: 28px;
     background: linear-gradient(90deg, var(--ios-blue), var(--cyan));
-    box-shadow: 0 0 12px rgba(41, 151, 255, 0.6);
+    box-shadow: none;
+  }
+
+  .portfolio-signature {
+    position: absolute;
+    right: 4px;
+    bottom: -6px;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.4rem, 4.5vw, 3.2rem);
+    font-weight: 400;
+    color: #ffffff;
+    letter-spacing: 2px;
+    user-select: none;
+    line-height: 1;
+    transform: rotate(-4deg);
+    display: inline-block;
   }
 
   /* ================= CONTACT ================= */
@@ -636,9 +590,7 @@
     border: 1px solid var(--border);
     border-radius: 28px;
     padding: 44px 32px;
-    backdrop-filter: blur(20px);
     text-align: center;
-    box-shadow: 0 0 40px rgba(10, 132, 255, 0.08);
   }
 
   .contact-box h2 {
@@ -673,19 +625,14 @@
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    transition: all 0.25s ease;
+    transition: background 0.2s ease, transform 0.2s ease;
     overflow: hidden;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.12),
-      0 4px 20px rgba(0, 0, 0, 0.35);
+    box-shadow: none;
   }
   .social-link:hover {
     background: rgba(10, 132, 255, 0.25);
     border-color: rgba(41, 151, 255, 0.65);
-    transform: translateY(-4px) scale(1.05);
-    box-shadow: 0 8px 28px rgba(10, 132, 255, 0.35);
+    transform: translate3d(0, -4px, 0) scale(1.05);
   }
   .social-link img {
     width: 32px;
@@ -694,7 +641,7 @@
     display: block;
     filter: brightness(0) invert(1);
     opacity: 0.95;
-    transition: all 0.25s ease;
+    transition: transform 0.2s ease;
   }
   .social-link img.colored {
     filter: none;
@@ -725,9 +672,16 @@
   /* ================= RESPONSIVE ================= */
   @media (max-width: 900px) {
     .project-card {
-      --card-w: min(680px, calc(100vw - 64px));
+      --card-w: min(640px, calc(100vw - 120px));
       height: 420px;
     }
+    .carousel-btn {
+      width: 40px;
+      height: 40px;
+      font-size: 22px;
+    }
+    #prevBtn { left: 4px; }
+    #nextBtn { right: 4px; }
   }
 
   @media (max-width: 820px) {
@@ -735,7 +689,7 @@
       grid-template-columns: 1fr;
     }
     .project-card {
-      --card-w: calc(100vw - 56px);
+      --card-w: calc(100vw - 104px);
       height: auto;
       min-height: 420px;
     }
@@ -774,13 +728,27 @@
       gap: 18px;
     }
     .project-card {
-      --card-w: calc(100vw - 44px);
+      --card-w: calc(100vw - 92px);
       padding: 18px;
     }
     .carousel-btn {
-      width: 38px;
-      height: 38px;
-      font-size: 20px;
+      width: 34px;
+      height: 34px;
+      font-size: 18px;
+    }
+    #prevBtn { left: 0; }
+    #nextBtn { right: 0; }
+    .portfolio-signature {
+      font-size: 2rem;
+      right: 0;
+      bottom: -4px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
     }
   }
 </style>
@@ -807,10 +775,6 @@
   <section id="home">
     <h1>Aldo Rizaldi Limawidjaya.<br>Portofolio</h1>
     <p class="subtitle">Seorang pengembang dan antusias teknologi yang tertarik pada sistem tertanam (IoT), pengembangan web, dan visual 3D.</p>
-    <div class="cta-group">
-      <a href="#portfolio" class="btn btn-primary">Lihat Portfolio</a>
-      <a href="#about" class="btn btn-secondary">Tentang Saya</a>
-    </div>
     <div class="hero-signature">arlreal</div>
   </section>
 
@@ -820,7 +784,7 @@
     <div class="about-grid">
       <div class="profile-column">
         <div class="profile-card">
-          <img src="aldo.jpg" alt="Foto Aldo Rizaldi Limawidjaya" class="avatar">
+          <img src="aldo.jpg" alt="Foto Aldo Rizaldi Limawidjaya" class="avatar" loading="lazy" decoding="async">
           <h3>Aldo Rizaldi Limawidjaya</h3>
           <span>Computer Science</span>
         </div>
@@ -852,80 +816,85 @@
   <section id="portfolio">
     <div class="portfolio-header">
       <h2 class="section-title">Portfolio.</h2>
-      <div class="carousel-controls">
-        <span class="carousel-counter" id="carouselCounter"><strong>1</strong> / 3</span>
-        <button class="carousel-btn" id="prevBtn" aria-label="Sebelumnya">&#8249;</button>
-        <button class="carousel-btn" id="nextBtn" aria-label="Berikutnya">&#8250;</button>
+    </div>
+
+    <div class="portfolio-wrap">
+      <button class="carousel-btn" id="prevBtn" aria-label="Sebelumnya">&#8249;</button>
+      <button class="carousel-btn" id="nextBtn" aria-label="Berikutnya">&#8250;</button>
+
+      <div class="portfolio-stage">
+        <div class="portfolio-mask">
+          <div class="portfolio-track" id="portfolioTrack">
+
+            <!-- PROJECT 01 -->
+            <div class="project-card active is-active">
+              <div class="project-card-inner">
+                <div class="project-thumb">
+                  <img src="smartplant.jpg" alt="Prototype Sistem Penyiraman Tanaman Otomatis" loading="lazy" decoding="async">
+                </div>
+                <div class="project-info">
+                  <span class="project-index">Project 01</span>
+                  <h3>PROTOTYPE SISTEM PENYIRAMAN TANAMAN OTOMATIS BERBASIS ESP32 DENGAN MONITORING MULTI-PARAMETER LINGKUNGAN</h3>
+                  <p>menggunakan mikrokontroler untuk merancang dan mengembangkan sistem penyiraman tanaman otomatis yang terintegrasi. Sistem ini menggunakan pendekatan multisensor. Hujan adalah sensor untuk mengamati cuaca, suhu adalah sensor untuk mengawasi kondisi lingkungan, dan kelembapan tanah adalah sensor untuk mengukur tingkat air dalam media tanam. Data dari ketiga sensor ini diproses secara otomatis oleh modul relay. Ketika tanah kering dan cuaca tidak hujan, proyek ini menciptakan solusi perawatan tanaman yang efektif dan hemat air.</p>
+                  <div class="skill-tags">
+                    <span class="tag">ESP32</span>
+                    <span class="tag">IoT</span>
+                    <span class="tag">Multi-Sensor</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PROJECT 02 -->
+            <div class="project-card">
+              <div class="project-card-inner">
+                <div class="project-thumb">
+                  <img src="setuppc.jpg" alt="3D Workspace Setup" loading="lazy" decoding="async">
+                </div>
+                <div class="project-info">
+                  <span class="project-index">Project 02</span>
+                  <h3>3D Workspace Setup</h3>
+                  <p>memodelkan serangkaian aset 3D (hard surface modeling) untuk membuat workspace (meja kerja) yang terdiri dari meja utama, komputer, monitor, keyboard dan mouse, periferal pendukung, dan properti tambahan seperti buku dan bingkai foto. Ketepatan penempatan objek (object placement), pengaturan pencahayaan dasar (basic lighting), dan komposisi scene secara keseluruhan adalah fokus proyek ini. Tujuannya adalah dua hal. Yang pertama adalah untuk menciptakan visualisasi ruang kerja yang realistis, terstruktur, dan memiliki nilai estetika. Yang kedua adalah untuk mengajarkan ketelitian dalam menentukan proporsi dan skala objek 3D.</p>
+                  <div class="skill-tags">
+                    <span class="tag">Blender</span>
+                    <span class="tag">3D Modeling</span>
+                    <span class="tag">Hard Surface</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PROJECT 03 -->
+            <div class="project-card">
+              <div class="project-card-inner">
+                <div class="project-thumb">
+                  <img src="arlrealbot.jpg" alt="Custom Discord Management Bot" loading="lazy" decoding="async">
+                </div>
+                <div class="project-info">
+                  <span class="project-index">Project 03</span>
+                  <h3>Custom Discord Management Bot</h3>
+                  <p>Mengembangkan bot Discord all-in-one (arlreal) untuk mengotomatisasi dan mempermudah manajemen server komunitas. Bot ini dilengkapi dengan berbagai fitur utama seperti pesan sambutan otomatis (Welcome), pemberian peran otomatis (Autorole), pengiriman pesan/pengumuman (Send Message), sistem tiket dukungan (Ticketing), serta pembuatan saluran suara dinamis (Create Voice). Fokus utama proyek ini adalah menciptakan sistem manajemen server yang efisien, rapi, dan mudah digunakan oleh administrator maupun anggota komunitas.</p>
+                  <div class="skill-tags">
+                    <span class="tag">Discord Bot</span>
+                    <span class="tag">Automation</span>
+                    <span class="tag">Community Management</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="portfolio-stage">
-      <div class="portfolio-track" id="portfolioTrack">
-
-        <!-- PROJECT 01 -->
-        <div class="project-card active">
-          <div class="project-card-inner">
-            <div class="project-thumb">
-              <img src="smartplant.jpg" alt="Prototype Sistem Penyiraman Tanaman Otomatis">
-            </div>
-            <div class="project-info">
-              <span class="project-index">Project 01</span>
-              <h3>PROTOTYPE SISTEM PENYIRAMAN TANAMAN OTOMATIS BERBASIS ESP32 DENGAN MONITORING MULTI-PARAMETER LINGKUNGAN</h3>
-              <p>menggunakan mikrokontroler untuk merancang dan mengembangkan sistem penyiraman tanaman otomatis yang terintegrasi. Sistem ini menggunakan pendekatan multisensor. Hujan adalah sensor untuk mengamati cuaca, suhu adalah sensor untuk mengawasi kondisi lingkungan, dan kelembapan tanah adalah sensor untuk mengukur tingkat air dalam media tanam. Data dari ketiga sensor ini diproses secara otomatis oleh modul relay. Ketika tanah kering dan cuaca tidak hujan, proyek ini menciptakan solusi perawatan tanaman yang efektif dan hemat air.</p>
-              <div class="skill-tags">
-                <span class="tag">ESP32</span>
-                <span class="tag">IoT</span>
-                <span class="tag">Multi-Sensor</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- PROJECT 02 -->
-        <div class="project-card">
-          <div class="project-card-inner">
-            <div class="project-thumb">
-              <img src="setuppc.jpg" alt="3D Workspace Setup">
-            </div>
-            <div class="project-info">
-              <span class="project-index">Project 02</span>
-              <h3>3D Workspace Setup</h3>
-              <p>memodelkan serangkaian aset 3D (hard surface modeling) untuk membuat workspace (meja kerja) yang terdiri dari meja utama, komputer, monitor, keyboard dan mouse, periferal pendukung, dan properti tambahan seperti buku dan bingkai foto. Ketepatan penempatan objek (object placement), pengaturan pencahayaan dasar (basic lighting), dan komposisi scene secara keseluruhan adalah fokus proyek ini. Tujuannya adalah dua hal. Yang pertama adalah untuk menciptakan visualisasi ruang kerja yang realistis, terstruktur, dan memiliki nilai estetika. Yang kedua adalah untuk mengajarkan ketelitian dalam menentukan proporsi dan skala objek 3D.</p>
-              <div class="skill-tags">
-                <span class="tag">Blender</span>
-                <span class="tag">3D Modeling</span>
-                <span class="tag">Hard Surface</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- PROJECT 03 -->
-        <div class="project-card">
-          <div class="project-card-inner">
-            <div class="project-thumb">
-              <img src="arlrealbot.jpg" alt="Custom Discord Management Bot">
-            </div>
-            <div class="project-info">
-              <span class="project-index">Project 03</span>
-              <h3>Custom Discord Management Bot</h3>
-              <p>Mengembangkan bot Discord all-in-one (arlreal) untuk mengotomatisasi dan mempermudah manajemen server komunitas. Bot ini dilengkapi dengan berbagai fitur utama seperti pesan sambutan otomatis (Welcome), pemberian peran otomatis (Autorole), pengiriman pesan/pengumuman (Send Message), sistem tiket dukungan (Ticketing), serta pembuatan saluran suara dinamis (Create Voice). Fokus utama proyek ini adalah menciptakan sistem manajemen server yang efisien, rapi, dan mudah digunakan oleh administrator maupun anggota komunitas.</p>
-              <div class="skill-tags">
-                <span class="tag">Discord Bot</span>
-                <span class="tag">Automation</span>
-                <span class="tag">Community Management</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
+    <div class="portfolio-footer">
+      <div class="carousel-dots" id="carouselDots">
+        <button class="dot active" data-index="0" aria-label="Project 1"></button>
+        <button class="dot" data-index="1" aria-label="Project 2"></button>
+        <button class="dot" data-index="2" aria-label="Project 3"></button>
       </div>
-    </div>
-
-    <div class="carousel-dots" id="carouselDots">
-      <button class="dot active" data-index="0" aria-label="Project 1"></button>
-      <button class="dot" data-index="1" aria-label="Project 2"></button>
-      <button class="dot" data-index="2" aria-label="Project 3"></button>
+      <span class="portfolio-signature">arlreal</span>
     </div>
   </section>
 
@@ -936,16 +905,16 @@
       <p>Punya ide project atau ingin berkolaborasi? Kunjungi media sosial dan Discord server saya.</p>
       <div class="socials">
         <a href="https://www.instagram.com/arlreal_/" target="_blank" rel="noopener" class="social-link" title="Instagram">
-          <img src="instagram.png" alt="Instagram" class="colored">
+          <img src="instagram.png" alt="Instagram" class="colored" loading="lazy" decoding="async">
         </a>
         <a href="https://www.tiktok.com/@arlreal" target="_blank" rel="noopener" class="social-link" title="TikTok">
-          <img src="tiktok.png" alt="TikTok">
+          <img src="tiktok.png" alt="TikTok" loading="lazy" decoding="async">
         </a>
         <a href="https://www.youtube.com/@arlreal" target="_blank" rel="noopener" class="social-link" title="YouTube">
-          <img src="youtube.png" alt="YouTube" class="colored">
+          <img src="youtube.png" alt="YouTube" class="colored" loading="lazy" decoding="async">
         </a>
         <a href="https://discord.gg/7X6XYVWuKA" target="_blank" rel="noopener" class="social-link" title="Discord Server">
-          <img src="discord.png" alt="Discord" class="colored">
+          <img src="discord.png" alt="Discord" class="colored" loading="lazy" decoding="async">
         </a>
       </div>
     </div>
@@ -978,24 +947,33 @@
     );
     sections.forEach(section => observer.observe(section));
 
-    /* ===== PORTFOLIO PEEK CAROUSEL (FIXED, DETERMINISTIC) ===== */
+    /* ===== SMOOTH SCROLL KLIK NAV ===== */
+    navLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        const targetId = link.getAttribute('href');
+        if (!targetId || !targetId.startsWith('#')) return;
+        const target = document.querySelector(targetId);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    /* ===== PORTFOLIO CAROUSEL ===== */
     const stage = document.querySelector('.portfolio-stage');
     const track = document.getElementById('portfolioTrack');
     const cards = Array.from(track.querySelectorAll('.project-card'));
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
     const dots = document.querySelectorAll('.dot');
-    const counter = document.getElementById('carouselCounter');
 
     let current = 0;
     const total = cards.length;
 
-    /* Hitung posisi tengah berdasarkan offsetWidth/offsetLeft natural (kebal transform/scale) */
     function getCenterTranslateX(index) {
       const card = cards[index];
       const stageWidth = stage.clientWidth;
       const cardWidth = card.offsetWidth;
-      // offsetLeft di dalam track
       const cardLeft = card.offsetLeft;
       return -(cardLeft + cardWidth / 2 - stageWidth / 2);
     }
@@ -1005,7 +983,6 @@
       if (index >= total) index = total - 1;
       current = index;
 
-      // 1. Set class visual dulu
       cards.forEach((card, i) => {
         card.classList.remove('active', 'is-active', 'prev', 'next', 'far');
         const diff = i - current;
@@ -1020,13 +997,10 @@
         }
       });
 
-      // 2. Geser track ke tengah card aktif
       const tx = getCenterTranslateX(current);
-      track.style.transform = `translateX(${tx}px)`;
+      track.style.transform = `translate3d(${tx}px, 0, 0)`;
 
-      // 3. Sinkronkan UI lain
       dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
-      counter.innerHTML = `<strong>${current + 1}</strong> / ${total}`;
       prevBtn.disabled = current === 0;
       nextBtn.disabled = current === total - 1;
     }
@@ -1059,7 +1033,7 @@
         if (diff < 0) render(current + 1);
         else render(current - 1);
       }
-    });
+    }, { passive: true });
 
     /* Keyboard */
     document.addEventListener('keydown', e => {
@@ -1067,28 +1041,26 @@
       if (e.key === 'ArrowRight') render(current + 1);
     });
 
-    /* Resize: hitung ulang posisi tengah */
+    /* Resize */
     let resizeTimer;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         track.style.transition = 'none';
-        track.style.transform = `translateX(${getCenterTranslateX(current)}px)`;
+        track.style.transform = `translate3d(${getCenterTranslateX(current)}px, 0, 0)`;
         void track.offsetWidth;
         track.style.transition = '';
       }, 80);
-    });
+    }, { passive: true });
 
-    /* Init setelah layout siap (font/gambar) */
+    /* Init */
     function init() {
-      // paksa reflow supaya offsetWidth akurat
       void track.offsetWidth;
       render(0);
     }
 
     window.addEventListener('load', init);
     document.addEventListener('DOMContentLoaded', () => {
-      // fallback kalau load sudah lewat
       setTimeout(init, 50);
     });
   </script>
